@@ -1,0 +1,17 @@
+no@adm:~$ curl -s http://n1/ | grep -o 'Servi par.*'
+Servi par : <strong>n1</strong></p>
+
+no@adm:~$ curl -s http://n2/ | grep -o 'Servi par.*'
+Servi par : <strong>n2</strong></p>
+
+no@adm:~$ curl -sD- -o /dev/null http://n1/health
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Mon, 14 Dec 2026 11:59:48 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+X-Served-By: n1
+
+
+Les clients utilisent l'adresse de publication de n1. Si n1 tombe, ils ne basculent pas automatiquement vers n2 tant qu'une adresse IP virtuelle commune n'est pas configurée.

@@ -1,0 +1,22 @@
+no@n1:~$ ip -4 addr show ens37
+3: ens37: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enp2s5
+    inet 192.168.56.11/24 brd 192.168.56.255 scope global ens37
+       valid_lft forever preferred_lft forever
+    inet 192.168.56.100/24 scope global secondary ens37
+       valid_lft forever preferred_lft forever
+no@n1:~$
+
+
+no@n2:~$ ip -4 addr show ens37
+3: ens37: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enp2s5
+    inet 192.168.56.12/24 brd 192.168.56.255 scope global ens37
+       valid_lft forever preferred_lft forever
+no@n2:~$
+
+
+no@adm:~$ curl -s http://192.168.56.100/ | grep -o 'Servi par.*'*
+Servi par : <strong>n1</strong></p>
+no@adm:~$
+
