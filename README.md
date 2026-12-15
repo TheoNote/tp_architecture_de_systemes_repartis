@@ -1,3 +1,3 @@
-# Architecture de Systemes Répartis TP1
+# TP Architecture de Systemes Répartis
 
 Théo Notebaert
