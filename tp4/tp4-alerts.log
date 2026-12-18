@@ -1,0 +1,5 @@
+
+2026-12-18 12:23:16 | Problem: OreadeTrack : split-brain suspecte (VIP portee par 0 ou 2 noeuds) | Hote : n1 | Date : 2026.12.18 12:23:16 | Severite : Disaster
+2026-12-18 12:23:27 | Problem: OreadeTrack : la VIP ne repond plus (service coupe pour les clients) | Hote : Zabbix server | Date : 2026.12.18 12:23:27 | Severite : Disaster
+2026-12-18 12:23:54 | RESOLU : OreadeTrack : la VIP ne repond plus (service coupe pour les clients) | Hote : Zabbix server | Resolution : 2026.12.18 12:23:54
+2026-12-18 12:24:01 | RESOLU : OreadeTrack : split-brain suspecte (VIP portee par 0 ou 2 noeuds) | Hote : n1 | Resolution : 2026.12.18 12:24:01

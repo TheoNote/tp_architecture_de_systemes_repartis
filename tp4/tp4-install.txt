@@ -1,0 +1,58 @@
+$ ss -lntp
+State                Recv-Q               Send-Q                             Local Address:Port                               Peer Address:Port               Process
+LISTEN               0                    80                                     127.0.0.1:3306                                    0.0.0.0:*
+LISTEN               0                    511                                      0.0.0.0:80                                      0.0.0.0:*
+LISTEN               0                    128                                      0.0.0.0:22                                      0.0.0.0:*
+LISTEN               0                    4096                                     0.0.0.0:10051                                   0.0.0.0:*
+LISTEN               0                    511                                      0.0.0.0:8080                                    0.0.0.0:*
+LISTEN               0                    128                                    127.0.0.1:6010                                    0.0.0.0:*
+LISTEN               0                    511                                         [::]:80                                         [::]:*
+LISTEN               0                    128                                         [::]:22                                         [::]:*
+LISTEN               0                    128                                        [::1]:6010                                       [::]:*
+LISTEN               0                    4096                                           *:10050                                         *:*
+LISTEN               0                    4096                                        [::]:10051                                      [::]:*
+
+
+
+
+$ sudo tail -n 30 /var/log/zabbix/zabbix_server.log
+ 14709:20261217:150811.249 server #47 started [snmp poller #1]
+ 14689:20261217:150811.249 server #35 started [icmp pinger #1]
+ 14708:20261217:150811.249 thread started
+ 14690:20261217:150811.249 server #36 started [alert syncer #1]
+ 14691:20261217:150811.250 server #37 started [history poller #1]
+ 14692:20261217:150811.251 server #38 started [history poller #2]
+ 14709:20261217:150811.251 thread started
+ 14693:20261217:150811.251 server #39 started [history poller #3]
+ 14694:20261217:150811.253 server #40 started [history poller #4]
+ 14695:20261217:150811.255 server #41 started [history poller #5]
+ 14696:20261217:150811.255 server #42 started [availability manager #1]
+ 14653:20261217:150811.256 [discovery worker #2] thread started [discovery worker #2]
+ 14653:20261217:150811.256 [discovery worker #3] thread started [discovery worker #3]
+ 14653:20261217:150811.256 [discovery worker #4] thread started [discovery worker #4]
+ 14653:20261217:150811.257 [discovery worker #5] thread started [discovery worker #5]
+ 14653:20261217:150811.257 [discovery worker #1] thread started [discovery worker #1]
+ 14708:20261217:150813.251 enabling Zabbix agent checks on host "Zabbix server": interface became available
+ 14708:20261217:150818.286 Zabbix agent item "system.cpu.util[,iowait]" on host "Zabbix server" failed: first network error, wait for 15 seconds
+ 14654:20261217:150828.291 item "Zabbix server:zabbix[connector_queue]" became not supported: connector is not initialized: please check "StartConnectors" configuration parameter
+ 14656:20261217:150829.279 item "Zabbix server:zabbix[process,connector manager,avg,busy]" became not supported: No "connector manager" processes started.
+ 14656:20261217:150830.302 item "Zabbix server:zabbix[process,connector worker,avg,busy]" became not supported: No "connector worker" processes started.
+ 14708:20261217:150833.252 resuming Zabbix agent checks on host "Zabbix server": connection restored
+ 14656:20261217:150841.409 item "Zabbix server:zabbix[process,ipmi poller,avg,busy]" became not supported: No "ipmi poller" processes started.
+ 14656:20261217:150842.412 item "Zabbix server:zabbix[process,java poller,avg,busy]" became not supported: No "java poller" processes started.
+ 14654:20261217:150847.341 item "Zabbix server:zabbix[process,snmp trapper,avg,busy]" became not supported: No "snmp trapper" processes started.
+ 14654:20261217:150847.341 item "Zabbix server:zabbix[process,ipmi manager,avg,busy]" became not supported: No "ipmi manager" processes started.
+ 14654:20261217:150848.359 item "Zabbix server:zabbix[process,vmware collector,avg,busy]" became not supported: No "vmware collector" processes started.
+ 14654:20261217:150855.396 item "Zabbix server:zabbix[vmware,buffer,pused]" became not supported: No "vmware collector" processes started.
+ 14656:20261217:150858.444 item "Zabbix server:zabbix[process,report writer,avg,busy]" became not supported: No "report writer" processes started.
+ 14656:20261217:150859.454 item "Zabbix server:zabbix[process,report manager,avg,busy]" became not supported: No "report manager" processes started.
+
+
+
+
+$ sudo mariadb -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='zabbix';"
++-----+
+| 203 |
++-----+
+
+
